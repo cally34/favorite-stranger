@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>a letter for you</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="collage" aria-hidden="true"></div>
+<main id="landing" class="view on">
+  <div id="art" role="img" aria-label="lilies blooming, drawn in text characters"><canvas id="glow"></canvas><canvas id="ascii"></canvas></div>
+  <h1 id="greeting"></h1>
+  <p id="subtitle"></p>
+  <button id="enter" class="btn"></button>
+</main>
+<section id="archive" class="view">
+  <h2>letters I kept for you</h2>
+  <div id="list"></div>
+</section>
+<article id="letter" class="view">
+  <button id="back" class="btn">back to the letters</button>
+  <div class="paper"><h2 id="l-title"></h2><time id="l-date"></time><div id="l-body"></div><p class="seal">❦</p></div>
+</article>
+<button id="ask" class="btn" hidden>play our music</button>
+<aside id="player" aria-label="music player">
+  <div class="disc"><img id="cover" alt=""></div>
+  <div class="info"><b id="song"></b><span id="artist"></span><input id="seek" type="range" value="0" step="0.1" aria-label="seek"></div>
+  <div class="keys"><button id="prev" aria-label="previous song">⏮︎</button><button id="play" aria-label="play or pause">▶︎</button><button id="next" aria-label="next song">⏭︎</button></div>
+  <input id="vol" type="range" max="1" step="0.01" value="0.7" aria-label="volume">
+</aside>
+<script src="script.js"></script>
+</body>
+</html>

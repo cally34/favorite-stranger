@@ -1,23 +1,134 @@
 /* ========== CUSTOMIZE: landing page ========== */
-const site = { greeting: "for my favorite stranger", subtitle: "i grew our favorite—lily flowers. like my devotion and love, the will never wilt", button: "open your letter" };
+const site = { greeting: "for my favorite stranger", subtitle: "i grew our favorite—lily flowers. like my devotion and love, they will never wilt", button: "open your letters" };
 
 /* ========== CUSTOMIZE: letters (add as many as you like) ========== */
 const letters = [
-  { title: "a letter for you", date: "december 21, 2026", content: `
-      write your personal message here.
+  { title: "a letter for my stranger", date: "december 21, 2026", content: `
+    Song: Apocalypse by Cigarettes After Sex
+    First, I want to say that I know I've been acting like a boyfriend sometimes, and I know you don't like it when I do that. I can't say that I can't help it, because I know I can do better at respecting that boundary. I just want you to understand that I genuinely like you that much. I'm sorry if I've ever made you uncomfortable or crossed a line.
 
-      another paragraph goes here.` },
-  { title: "things i never said", date: "another special day", content: `
-      write another personal message here.` },
-  { title: "when you miss me", date: "any night at all", content: `
-      write something to be read on a hard day.` }
+For my favorite stranger, Bea.
+
+I want you to know how much I love having you around. I always look forward to your messages, your replies, and even the music you share with me. I'm genuinely glad that I met you, even in the most peculiar and unexpected way. I never thought that someone I met under such strange circumstances would become someone I'd grow this fond of.
+
+You're special to me, Bea, more than you probably realize. I love talking to you. Every time we do, there's this warmth and comfort that I can't quite explain. It's that fuzzy feeling I honestly thought I'd never get to experience again. Somehow, you've brought back a feeling I thought I'd lost.
+
+I appreciate the little things you do, too. The way you take your time replying to my messages, even when they get buried beneath all the new ones. The way you remember the little things I tell you, whether it's my favorite things, my favorite songs, or just some random detail about myself. You might not think much of those things, but they mean so much to me. They make me smile, blush, and feel genuinely happy.
+
+I know you're not obligated to do any of these things, and that's exactly why I appreciate them even more. You do them because you want to, and I never want you to feel like you have to.
+
+Thank you, Bea, for everything. For your presence, your patience, your kindness, and for all the little things you probably don't even realize have made a difference in my life. Thank you for helping me become better, for reminding me to be strong, and for being part of the person I am today.
+
+I don't know what the future holds for us, and I don't want to put any expectations on you. I just hope you know that meeting you has been one of those unexpected things in life that I'm genuinely grateful for.
+
+And if there's one thing I want you to remember, it's that I'm glad it was you I got to meet. My favorite stranger.` },
+
+  { title: "i miss you", date: "december 22, 2026", content: `
+    Song: Thoroughfare by Ethel Cain  
+    For my favorite stranger, Bea.
+
+It's been two days now since I decided to deactivate my account. I'm sorry for doing it so suddenly without letting you know beforehand. I just felt like I needed to take a break for a while, to step away from everything and have some time for myself.
+
+But I miss you so much, Bea. And honestly, I hope you miss me, too.
+
+I miss talking to you, telling you about how my day went, sharing my music, rambling about my random thoughts, and just talking about whatever comes to mind. I miss those little conversations that might seem ordinary to you but mean so much to me. Somehow, even the simplest exchanges with you can make an ordinary day feel a little more special.
+
+You have this glow and warmth that I can't quite put into words. It's something I feel whenever you're around, even through a screen. There's just something about your presence that makes me feel comfortable and happy, something I find myself looking forward to every day.
+
+I know you're always busy and that you don't always have the time to talk, and I completely understand that. I appreciate every bit of effort you make to spend time with me, even when you have so many other things going on. Sometimes, I still wonder how someone like you could make time for someone like me, but I'm genuinely grateful that you do.
+
+And whenever you tell me that I'm growing into you, I can't help but smile. You probably don't realize how much those words mean to me, but they make me feel special in ways I can't explain. It's a little thing, perhaps, but it's something I'll always treasure.
+
+There aren't enough words in the entire dictionary to express how much I love and appreciate you. I wish I could put everything I feel into words, but even the longest letter wouldn't be enough to tell you just how much you mean to me.
+
+And once again, I'm sorry if I've been acting like your boyfriend sometimes. I know I shouldn't overstep that boundary, and I never want you to feel uncomfortable because of how I express my feelings. I just really, really like you, Bea. If life ever gives me the chance, I'd love to be someone you could call yours, too.
+
+But for now, I just want you to know that I miss you, I appreciate you, and I'm genuinely happy that our paths crossed.
+
+Take care of yourself, Bea. I hope life has been treating you kindly while I've been away.
+
+Until we cross paths again, my favorite stranger.` },
+
+
+  { title: "miss me?", date: "december 23, 2026", content: `
+    Song: Fade into You by Mazzy Star  
+    For my favorite stranger, Bea.
+
+It's been three days now, and I honestly didn't expect you to find out about my alt account. Don't worry, that account is just where I post my nature stuff, little moments in life, random rants, and everything else that comes to mind. Nothing too interesting, really.
+
+Anyway, I can't begin to explain how happy I am knowing that there's someone who genuinely worries about me and my well-being, even when I don't show any signs that I might be going through something. When I deactivated my account, you got worried and went searching through the depths of Instagram, hoping to find another account of mine. And well, you did. I'm genuinely glad you did.
+
+Like I said before, nobody has ever done something like that for me, especially during the times when I was at my lowest. It's a different kind of feeling knowing that someone noticed my absence, cared enough to look for me, and actually wanted to know if I was doing okay. You probably don't realize how much that meant to me, Bea, but I really appreciate it.
+
+Oh, and I'm guessing that when you were looking for my other account, you probably typed "Cally" instead of "Cali." Nothing much, just a little observation. People who know me tend to spell it as "Cali" even though I've always told them that it's "Cally" with two Ls. It's such a small thing, but I found it amusing.
+
+You missed me that much, huh? Well, I missed you, too. More than you probably know.
+
+Oh, and one more thing! I've been listening to the playlist you shared with me. Yearning in an Ethel Cain way. And no, I'm not forcing myself to listen to it just because you shared it. I'm genuinely enjoying it! I still find myself switching between that playlist and my usual metal playlists, but lately, I've been playing yours more often than the others. I guess you've slowly been influencing my music taste, too.
+
+Thank you for sharing something you love with me, Bea. I know it's just a playlist, but getting to listen to the songs you enjoy feels like getting to know another little piece of you. And I really like that.
+
+I'm glad you found me. I'm glad you worried. And most of all, I'm glad that somewhere along the way, our paths crossed.
+
+Take care always, my favorite stranger. :))` },
+
+
+  { title: "christmas eve feels warmer with you", date: "december 24, 2026", content: `
+    Song: Stand By Me by Oasis
+    For my favorite stranger, Bea.
+
+It's been four days now, and it's finally Christmas Eve. I miss you so much, Bea. I honestly can't wait for the day I get to give you this special gift. And well, one of the reasons I decided to deactivate my account was because I wanted to spend my time working on this, along with taking a little break from the toxicity I've been experiencing with some of my friends.
+
+I believe that someone as special as you deserves something just as special. I put so much time, thought, and effort into making this for you, and I hope that when you finally see it, you'll understand just how much it means to me. It's my little way of expressing something that words alone could never fully explain. I wanted to create something that you could look at and know that someone genuinely put their heart into making it just for you.
+
+You appearing in my life still feels like something magical, something you'd normally see in movies or read about in stories. Sometimes, I still find myself thinking about how surreal everything is. I mean, seriously, who would've thought that something I once believed only happened in movies, dreams, or fictional stories would actually happen to me? It's funny when I think about it. If someone had told me that I'd meet someone like you under such peculiar circumstances, I probably would've laughed for hours. But here we are, and somehow, it all became real.
+
+I like you so much, Bea. More than I could ever properly put into words. I don't want to leave you, hurt you, or lose the connection we've built. I want to keep getting to know you, sharing little pieces of my life with you, listening to your music, and making more memories together, no matter how simple or ordinary they may seem.
+
+I also want to thank you for the effort you've made in helping me become better. You've encouraged me, reminded me of things I've sometimes forgotten about myself, and helped shape me into someone closer to the person I've always dreamed of becoming. I hope you know that your presence has made a difference in my life, even in ways you might not notice.
+
+Bea, you're someone I genuinely treasure. And I hope this little project, this letter, and the gift I've prepared can give you even a glimpse of how special you are to me. I may not be the best at expressing my feelings, but I hope my actions can speak for the things my words sometimes fail to convey.
+
+After all, a special person deserves a special gift.
+
+Merry Christmas Eve, my favorite stranger. I'm really, really glad I met you.` },
+
+
+  { title: "christmas feels different because of you", date: "december 25, 2026", content: `
+      Song: Sparks by Coldplay
+For my favorite stranger, Bea.
+
+Merry Christmas, Bea!
+
+By the time you're reading this, my account will be back, I've already greeted you in our chat, and you'll finally have this little gift I've prepared for you.
+
+I want to start by saying how genuinely grateful I am that I've met you. If I could, I'd trade anything in this world just to have the chance to be with you, even if it's just for a little while. Every time we talk, even when it's only for a few minutes, you somehow make me feel special. You bring me warmth, comfort, and a feeling I honestly thought I'd never get to experience again. And then you came along.
+
+Bea, I'm truly, genuinely grateful that our paths crossed. With this gift I've prepared for you, I hope you enjoy it, cherish it, and find happiness in it. I put my time, effort, and heart into making this because I wanted to give something meaningful to someone I genuinely like. It's my little way of showing you how much you mean to me, especially when words sometimes aren't enough. I hope that whenever you look at it, you'll remember that someone made it with you in mind.
+
+I don't want to lose you, Bea. I want to continue getting to know you, sharing my little stories, listening to your music recommendations, and having those random conversations that somehow make my day better. I hope we get to experience more of those little moments together.
+
+I also want to apologize again for sometimes acting like your boyfriend when I know that's not something you want from me. I'm sorry if I've made you uncomfortable or crossed boundaries. I know that liking someone doesn't give me the right to disregard how they feel, and I want to be more mindful of that. But I hope you understand that my feelings for you are genuine. I really, really like you, Bea, and I think you already know that by now. If there's one wish I'd love to come true this Christmas, it's to finally meet you and know you. And perhaps, if life gives us that opportunity, I'd love to become someone special in your life, too.
+
+Lastly, I want to wish you nothing but good things, not just this Christmas but throughout the coming year. I hope that by next year, you'll grow into an even greater version of yourself. Continue being the special, loving, kind, patient, and understanding person that you are. I hope you learn to appreciate the little things in life, find happiness in the simplest moments, and become the person you've always dreamed of being. Don't let anyone stop you from pursuing the things you love. Chase your dreams, pursue greatness, and never settle for less than what you know you're capable of.
+
+And above all else, always do your best. Even on the days when things get difficult, remember that you're capable of more than you think.
+
+Merry Christmas, Bea. Thank you for being one of the most unexpected yet wonderful parts of my year. I hope this Christmas brings you the same warmth and happiness that your presence has brought into my life.
+
+With all my affection,
+
+Your favorite stranger.` }
 ];
 
 /* ========== CUSTOMIZE: songs ========== */
 const playlist = [
   { title: "Apocalypse", artist: "Cigarettes After Sex", cover: "images/album-covers/CAS.jpg", audio: "music/Apocalypse.mp3" },
   { title: "Thoroughfare", artist: "Ethel Cain", cover: "images/album-covers/ethel.jpg", audio: "music/Thoroughfare.mp3" },
-  { title: "Fade Into You", artist: "Mazzy Star", cover: "images/album-covers/mazzy.jpg", audio: "music/Fade Into You.mp3" }
+  { title: "Fade Into You", artist: "Mazzy Star", cover: "images/album-covers/mazzy.jpg", audio: "music/Fade Into You.mp3" },
+  { title: "Stand By Me", artist: "Oasis", cover: "images/album-covers/oasis.jpg", audio: "music/Stand By Me.mp3" },
+  { title: "Sparks", artist: "Coldplay", cover: "images/album-covers/coldplay.jpg", audio: "music/Sparks.mp3" }
+
 ];
 
 /* ========== CUSTOMIZE: collage  [type, position, text or image path] ==========

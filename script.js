@@ -128,7 +128,15 @@ const playlist = [
   { title: "Fade Into You", artist: "Mazzy Star", cover: "images/album-covers/mazzy.jpg", audio: "music/Fade Into You.mp3" },
   { title: "Stand By Me", artist: "Oasis", cover: "images/album-covers/oasis.jpg", audio: "music/Stand By Me.mp3" },
   { title: "Sparks", artist: "Coldplay", cover: "images/album-covers/coldplay.jpg", audio: "music/Sparks.mp3" }
+];
 
+// The song selected by each envelope, in the same order as the letters above.
+const letterSongs = [
+  "Apocalypse",
+  "Thoroughfare",
+  "Fade Into You",
+  "Stand By Me",
+  "Sparks"
 ];
 
 /* ========== CUSTOMIZE: collage  [type, position, text or image path] ==========
@@ -309,6 +317,11 @@ letters.forEach((l, i) => {
   card.onclick = () => {
     $("#l-title").textContent = l.title; $("#l-date").textContent = l.date;
     $("#l-body").textContent = l.content.split("\n").map(s => s.trim()).join("\n").trim();
+
+    // Start this letter's song, without restarting it if it is already playing.
+    const songTitle = letterSongs[i];
+    if (songTitle) playForLetter(songTitle);
+
     show("letter");
   };
   $("#list").append(card);
@@ -316,23 +329,122 @@ letters.forEach((l, i) => {
 
 /* ---------- music ---------- */
 const audio = new Audio();
+const seekBar = $("#seek");
 let current = 0, started = false, wanted = false, fails = 0;
+let dragging = false;       // the user is holding the slider
+let pendingSeek = null;     // requested position (0 to 1) still waiting to be applied
+let loadId = 0;             // changes with every song load, so late downloads are ignored
+
+/* A browser can only jump around in an audio file if the server can send parts
+   of it ("Range requests"). A downloaded in-memory copy (a blob) can always be
+   searched, whatever server it came from. */
+const copies = [], downloads = [];
+function download(i) {
+  downloads[i] ??= fetch(playlist[i].audio)
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.blob(); })
+    .then(blob => copies[i] = URL.createObjectURL(blob))
+    .catch(e => {
+      downloads[i] = undefined;                        // allow another try later
+      console.warn("Could not download for seeking:", playlist[i].audio, e);
+      return null;
+    });
+  return downloads[i];
+}
+
 function load(i) {
   current = (i + playlist.length) % playlist.length;
   const song = playlist[current], cover = $("#cover");
-  audio.src = song.audio; $("#song").textContent = song.title; $("#artist").textContent = song.artist; $("#seek").value = 0;
+  loadId++; dragging = false; pendingSeek = null;
+  // Set the source right away (no waiting), so phones still allow playback.
+  audio.src = copies[current] || song.audio;
+  $("#song").textContent = song.title; $("#artist").textContent = song.artist; seekBar.value = 0;
   cover.hidden = false; cover.style.opacity = 0;
   cover.onload = () => cover.style.opacity = 1; cover.onerror = () => cover.hidden = true; cover.src = song.cover;
+  download(current);                                   // get the seekable copy ready
 }
 function play() {
   wanted = true; $("#ask").hidden = true;
   audio.play().catch(e => { if (e.name === "NotAllowedError") $("#ask").hidden = false; });
+}
+function playForLetter(songTitle) {
+  const songIndex = playlist.findIndex(song => song.title === songTitle);
+  if (songIndex === -1) {
+    console.warn("No playlist song found for letter:", songTitle);
+    return;
+  }
+
+  // A different letter means a different song: load it from the beginning.
+  if (songIndex !== current) {
+    fails = 0;
+    load(songIndex);
+    play();
+    return;
+  }
+
+  // The same song is already selected. Keep its current position.
+  // Resume it only if it was paused; never restart a song that is playing.
+  if (audio.ended) {
+    audio.currentTime = 0;
+    play();
+  } else if (audio.paused) {
+    play();
+  }
 }
 function skip(step) { const on = !audio.paused; fails = 0; load(current + step); if (on) play(); }
 function state() {
   $("#player").classList.toggle("playing", !audio.paused);
   $("#play").textContent = audio.paused ? "▶︎" : "❚❚";
 }
+
+/* ---------- seeking ---------- */
+function updateSeekBar() {
+  if (dragging || pendingSeek !== null) return;
+  const duration = audio.duration;
+  if (!Number.isFinite(duration) || duration <= 0) return;
+  seekBar.value = String(Math.max(0, Math.min(100, audio.currentTime / duration * 100)));
+}
+// Stop just short of the end, so dragging fully right doesn't misbehave.
+const timeFor = fraction => Math.min(fraction * audio.duration, Math.max(0, audio.duration - .25));
+
+function canReach(time) {
+  const ranges = audio.seekable;
+  for (let i = 0; i < ranges.length; i++)
+    if (time >= ranges.start(i) && time <= ranges.end(i)) return true;
+  return false;
+}
+function commitSeek() {
+  dragging = false;
+  const fraction = Math.max(0, Math.min(1, Number(seekBar.value) / 100));
+  const usingCopy = audio.src.startsWith("blob:");
+  const known = Number.isFinite(audio.duration) && audio.duration > 0;
+
+  // Normal case: the current source can jump there directly.
+  if (pendingSeek === null && known && (usingCopy || canReach(timeFor(fraction)))) {
+    audio.currentTime = timeFor(fraction);
+    return;
+  }
+  seekWithCopy(fraction);
+}
+async function seekWithCopy(fraction) {
+  const alreadyWaiting = pendingSeek !== null;
+  pendingSeek = fraction;                              // the latest drag wins
+  if (alreadyWaiting) return;
+
+  const id = loadId, index = current;
+  const url = await download(index);                   // the song keeps playing meanwhile
+  if (id !== loadId) return;                           // the song was changed
+  if (!url) { pendingSeek = null; updateSeekBar(); return; }
+
+  const resume = !audio.paused;
+  audio.addEventListener("loadedmetadata", () => {
+    if (id !== loadId || pendingSeek === null) return;
+    audio.currentTime = timeFor(pendingSeek);
+    pendingSeek = null;
+    if (resume) play();
+  }, { once: true });
+  audio.src = url;
+}
+
 if (playlist.length) {
   audio.onplay = audio.onpause = state;
   audio.onplaying = () => { started = true; fails = 0; $("#ask").hidden = true; };
@@ -341,14 +453,31 @@ if (playlist.length) {
     $("#artist").textContent = "missing file: " + playlist[current].audio; state();
     if (wanted && ++fails < playlist.length) { load(current+1); play(); }
   };
-  audio.ontimeupdate = () => $("#seek").value = audio.currentTime / audio.duration * 100 || 0;
-  $("#seek").oninput = e => { if (audio.duration) audio.currentTime = e.target.value / 100 * audio.duration; };
+
+  seekBar.min = "0";
+  seekBar.max = "100";
+  seekBar.step = "0.1";
+
+  seekBar.addEventListener("pointerdown", () => { dragging = true; });
+  seekBar.addEventListener("input", () => { dragging = true; });
+  seekBar.addEventListener("change", commitSeek);
+  // A tap that doesn't move the slider fires no "change", so release it here too.
+  // The short delay lets "change" read the chosen value first.
+  const release = () => setTimeout(() => { dragging = false; }, 0);
+  addEventListener("pointerup", release);
+  addEventListener("pointercancel", release);
+
+  audio.ontimeupdate = updateSeekBar;
+  audio.onloadedmetadata = updateSeekBar;
+  audio.onseeked = updateSeekBar;
   audio.volume = .7;
   if (audio.volume !== .7) $("#vol").hidden = true;    // iPhone only allows the side buttons
   $("#vol").oninput = e => audio.volume = e.target.value;
   $("#play").onclick = () => { fails = 0; audio.paused ? play() : audio.pause(); };
   $("#prev").onclick = () => skip(-1); $("#next").onclick = () => skip(1);
-  addEventListener("click", e => { if (!started && !e.target.closest("#player")) play(); });
+  addEventListener("click", e => {
+    if (!started && !e.target.closest("#player") && !e.target.closest(".env")) play();
+  });
   load(0); play();                                     // autoplay attempt
 } else $("#player").hidden = true;
 
